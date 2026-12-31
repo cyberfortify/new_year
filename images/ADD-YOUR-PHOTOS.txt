@@ -1,0 +1,2 @@
+Optional: add her.jpg, me.jpg, and us.jpg in this folder.
+Update the photos array in index.html with the correct filenames.

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#100d24" />
+    <title>For You, My Love — 2027</title>
+    <link id="site-style" rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient" id="ambient"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="shell">
+      <!-- Header and editor button -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">♡</span><span>our little universe</span>
+        </div>
+        <div class="top-actions">
+          <button class="outline edit-only" id="editBtn">
+            ✎ &nbsp;Personalize
+          </button>
+        </div>
+      </header>
+      <!-- Six animated chapters -->
+      <main class="stage" id="stage">
+        <section class="chapter active" data-name="A little hello">
+          <div class="intro">
+            <div>
+              <p class="eyebrow">A New Year's gift, just for you</p>
+              <div class="year">Hello, 2027</div>
+              <h1>Happy New Year,<br /><em id="heroName">my love.</em></h1>
+              <p class="lead" id="introText"></p>
+              <p class="signature">
+                Always yours, <span class="sender"></span> ♡
+              </p>
+              <button class="primary" data-next>
+                Open your surprise <span aria-hidden="true">✦</span>
+              </button>
+            </div>
+            <div class="scene" aria-label="A glowing moon surrounded by stars">
+              <div class="orbit"></div>
+              <div class="orbit two"></div>
+              <span class="orbital-star">✦</span
+              ><span class="orbital-star b">✧</span
+              ><span class="orbital-star c">✦</span>
+              <div class="moon" id="moon">
+                <img id="moonPhoto" hidden alt="Our special memory" />
+              </div>
+              <div class="scene-label">
+                You <span>♡</span> me, under the same sky.
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" data-name="A little wish">
+          <div class="center">
+            <p class="eyebrow">Let's leave the old year behind</p>
+            <h2>Send a wish <em>to the stars.</em></h2>
+            <p class="lead">
+              Close your eyes for a second. Think of something beautiful for us
+              this year.
+            </p>
+            <div class="lantern-space">
+              <button
+                class="lantern"
+                id="lantern"
+                aria-label="Release our wish lantern"
+              >
+                <span>♥</span></button
+              ><span class="lantern-caption" id="lanternCaption"
+                >Tap the lantern to let it go.</span
+              >
+            </div>
+            <input
+              class="wish-input"
+              id="wishInput"
+              placeholder="A little wish for us… (optional)"
+              maxlength="160"
+              aria-label="Your wish"
+            />
+            <p class="wish-message" id="wishMessage" aria-live="polite"></p>
+            <div class="chapter-action">
+              <button class="primary" id="wishBtn">Release our wish ✦</button
+              ><button class="outline" data-next>Continue</button>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" data-name="My promises">
+          <div class="center">
+            <p class="eyebrow">Not just a New Year resolution</p>
+            <h2>Three promises, <em>one heart.</em></h2>
+            <p class="lead">
+              For every ordinary day, every silly moment, and every year that
+              comes after this one.
+            </p>
+            <div class="promise-grid" id="promises"></div>
+            <div class="chapter-action">
+              <button class="primary" data-next>More of us ♡</button>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" data-name="Our memories">
+          <div class="center">
+            <p class="eyebrow">My favourite little moments</p>
+            <h2>More memories <em>with you.</em></h2>
+            <p class="lead" id="memoryText"></p>
+            <div class="memory-grid" id="memoryGrid"></div>
+            <div class="chapter-action">
+              <button class="primary" data-next>
+                Something from my heart ♥
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" data-name="Love letter">
+          <div class="center">
+            <p class="eyebrow">Some things are better written down</p>
+            <h2>A letter <em>for you.</em></h2>
+            <div class="letter-area">
+              <button
+                class="envelope"
+                id="envelope"
+                aria-label="Open your love letter"
+              >
+                <span class="seal">♥</span
+                ><span class="envelope-label">Open it, my love.</span>
+              </button>
+              <article class="paper" id="paper">
+                <h3>Dear <span class="recipient"></span>,</h3>
+                <p id="letterText"></p>
+                <p class="signoff">
+                  With all my love,<br /><span class="sender"></span>
+                </p>
+              </article>
+            </div>
+            <div class="chapter-action">
+              <button class="primary" id="letterNext">Open my letter ♡</button>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" data-name="Our new year">
+          <div class="center">
+            <p class="eyebrow">A whole new chapter for us</p>
+            <h2>
+              Of all the things I could wish for,<br /><em>I choose you.</em>
+            </h2>
+            <div class="final-year">20<span>27</span></div>
+            <img class="final-photo" id="finalPhoto" alt="Us together" />
+            <p class="final-message" id="finalText"></p>
+            <p class="signature">
+              Happy New Year, <span class="recipient"></span>. ♡
+            </p>
+            <div class="chapter-action">
+              <button class="primary" id="celebrateBtn">
+                Make the sky sparkle ✦</button
+              ><button class="outline" id="replayBtn">Relive our story</button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Chapter navigation -->
+      <footer class="footer">
+        <span class="chapter-name" id="chapterName">A little hello</span>
+        <div class="progress" id="progress" aria-label="Gift chapters"></div>
+        <span class="footer-center">made with love, for you</span>
+        <div class="footer-nav">
+          <button
+            class="icon-button"
+            id="prevBtn"
+            aria-label="Previous chapter"
+          >
+            ‹</button
+          ><button
+            class="icon-button next"
+            id="nextBtn"
+            aria-label="Next chapter"
+          >
+            ›
+          </button>
+        </div>
+      </footer>
+    </div>
+    <!-- Personalization drawer -->
+    <div class="drawer-backdrop" id="backdrop"></div>
+    <aside
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="editorTitle"
+    >
+      <div class="drawer-head">
+        <h2 id="editorTitle">Make it yours.</h2>
+        <button
+          class="icon-button"
+          id="closeEditor"
+          aria-label="Close personalization"
+        >
+          ×
+        </button>
+      </div>
+      <p class="hint">
+        Add your names, your photos and your own words. Everything stays in this
+        browser until you download the finished gift.
+      </p>
+      <section>
+        <h3>Your names</h3>
+        <div class="fields">
+          <label class="field"
+            >Her name or nickname<input
+              data-field="recipient"
+              maxlength="40" /></label
+          ><label class="field"
+            >Your name<input data-field="sender" maxlength="40"
+          /></label>
+        </div>
+      </section>
+      <section>
+        <h3>Words from your heart</h3>
+        <div class="fields">
+          <label class="field"
+            >Opening message<textarea
+              data-field="intro"
+              rows="3"
+            ></textarea></label
+          ><label class="field"
+            >Memories message<textarea
+              data-field="memory"
+              rows="3"
+            ></textarea></label
+          ><label class="field"
+            >Your love letter<textarea
+              data-field="letter"
+              rows="8"
+            ></textarea></label
+          ><label class="field"
+            >Final wish<textarea data-field="final" rows="3"></textarea>
+          </label>
+        </div>
+      </section>
+      <section>
+        <h3>Your promises</h3>
+        <div class="fields" id="promiseFields"></div>
+      </section>
+      <section>
+        <h3>Your three photos</h3>
+        <p class="hint">
+          The couple photo also appears on the opening moon and finale.
+        </p>
+        <div id="photoFields"></div>
+      </section>
+      <p class="status" id="editorStatus" aria-live="polite"></p>
+      <div class="drawer-buttons">
+        <button class="outline" id="saveBtn">Save draft</button
+        ><button class="primary" id="downloadBtn">
+          Download finished gift ♡</button
+        ><button class="text-button" id="sourceBtn">
+          Download editable HTML</button
+        ><button class="text-button" id="resetBtn">Reset to original</button>
+      </div>
+    </aside>
+    <!-- Full-screen photo viewer -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo preview"
+    >
+      <img alt="Memory" id="lightboxImg" /><button
+        class="icon-button"
+        id="closeLightbox"
+        aria-label="Close photo"
+      >
+        ×
+      </button>
+    </div>
+    <!-- PERSONALIZE: change names, messages, promises and photo paths here. -->
+    <script id="gift-config" type="application/json">
+      {
+        "recipient": "my love",
+        "sender": "Aditya",
+        "intro": "Before 2027 begins, I wanted you to know one thing: out of all the beautiful things life could bring me, having you in my life will always be my favourite. This little universe is just for you.",
+        "memory": "Here's to more photos, more laughter, more little adventures, and all the moments we haven't made yet.",
+        "letter": "Jaan,\nNaya saal aane wala hai, aur bas itna kehna hai ki tum meri life ka bahut khoobsurat hissa ho. Thank you for being you.\n\nIss saal main chahta hoon ki tumhare chehre par aur zyada muskurahat ho, tumhare saare sapne poore ho, aur jab bhi life thodi mushkil lage, tumhe yaad rahe ki tum akeli nahi ho. Main tumhari baatein sunna, tumhe samajhna aur tumhare saath grow karna chahta hoon.\n\nPerfect nahi, par pyaar aur patience ke saath hum dono har naye din ko khoobsurat bana sakte hain. I love you, today and in all the years to come.",
+        "final": "May this year bring you a thousand reasons to smile. And may I be one of them.",
+        "promises": [
+          {
+            "title": "Choose you, every day",
+            "text": "Even on the ordinary days, I want to make you feel seen, valued and loved."
+          },
+          {
+            "title": "Listen with my heart",
+            "text": "I promise to make space for your feelings, your dreams, and the things you find hard to say."
+          },
+          {
+            "title": "Grow together",
+            "text": "We'll celebrate the little wins, learn through the hard days, and make more beautiful memories."
+          }
+        ],
+        "photos": ["images/her.jpg", "images/me.jpg", "images/us.jpg"],
+        "captions": ["My favourite girl", "Your person", "Us, always"],
+        "gift": false
+      }
+    </script>
+    <script id="site-script" src="script.js"></script>
+  </body>
+</html>
